@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1008 Games - 50+ Skill Arena</title>
+  <title>1008 Games - 300+ Skill Arena</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body { background: #0f172a; color: #fff; padding-bottom: 70px; }
@@ -26,7 +26,7 @@
     .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
     .game-card { background: #1e293b; border-radius: 14px; padding: 12px; text-align: center; border: 1px solid #334155; }
     .game-icon { font-size: 32px; margin-bottom: 6px; }
-    .game-title { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+    .game-title { font-weight: bold; font-size: 13px; margin-bottom: 4px; }
     .game-prize { font-size: 11px; color: #4ade80; margin-bottom: 8px; }
     .play-btn { background: #6366f1; color: white; border: none; width: 100%; padding: 8px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
@@ -36,242 +36,10 @@
     .note { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
     .grid-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
     .opt-btn { background: #334155; color: #fff; border: none; padding: 14px 6px; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .load-more { margin: 18px 16px; background: #334155; color: #fff; border: none; width: calc(100% - 32px); padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">🎮 1008</div>
-    <div class="wallet-actions">
-      <span>₹<span id="totalBal">50</span></span>
-      <button class="add-btn" onclick="openAddCash()">+ Add</button>
-      <button class="withdraw-btn" onclick="openWithdraw()">Withdraw</button>
-    </div>
-  </header>
-
-  <div class="wallet-strip">
-    <span>Deposit: <b>₹<span id="depBal">50</span></b></span>
-    <span style="color:#4ade80;">Winnings: <b>₹<span id="winBal">0</span></b></span>
-  </div>
-
-  <div class="banner">
-    <h2>🏆 50 Skill Games Arena</h2>
-    <p>100% Skill Based • Jeetein Instant Cash!</p>
-  </div>
-
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="🔍 50 games mein search karein..." onkeyup="renderGames()" />
-  </div>
-
-  <div class="cats">
-    <button class="cat-btn active" onclick="setCat('All', this)">All (50)</button>
-    <button class="cat-btn" onclick="setCat('Action', this)">⚡ Action (10)</button>
-    <button class="cat-btn" onclick="setCat('Math', this)">🧠 Math (10)</button>
-    <button class="cat-btn" onclick="setCat('Puzzle', this)">🧩 Puzzle (10)</button>
-    <button class="cat-btn" onclick="setCat('Memory', this)">🃏 Memory (10)</button>
-    <button class="cat-btn" onclick="setCat('Reflex', this)">🎯 Reflex (10)</button>
-  </div>
-
-  <div class="section-title">
-    <span>🔥 Skill Games</span>
-    <span id="countLabel" style="font-size:12px;color:#94a3b8;">50 Games</span>
-  </div>
-  <div class="games-grid" id="gamesList"></div>
-
-  <!-- Add Cash Modal -->
-  <div class="modal" id="cashModal">
-    <div class="modal-box">
-      <h3>Wallet Mein Paise Add Karein</h3>
-      <input type="number" id="addAmount" value="50" min="10" placeholder="Amount (₹)" />
-      <button class="play-btn" style="background:#22c55e" onclick="addMoney()">Add Cash (Demo)</button>
-      <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
-    </div>
-  </div>
-
-  <!-- Withdraw Modal -->
-  <div class="modal" id="withdrawModal">
-    <div class="modal-box">
-      <h3>💸 Paise Withdraw Karein</h3>
-      <p class="note">Available Winnings: <b>₹<span id="modalWinBal">0</span></b> (Min ₹50)</p>
-      <input type="text" id="upiId" placeholder="Apna UPI ID dalein (e.g. name@upi)" />
-      <input type="number" id="withdrawAmt" placeholder="Amount (Min ₹50)" min="50" />
-      <button class="play-btn" style="background:#f59e0b; color:#0f172a;" onclick="requestWithdraw()">Withdraw Now</button>
-      <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
-    </div>
-  </div>
-
-  <!-- Game Play Modal -->
-  <div class="modal" id="gameModal">
-    <div class="modal-box" id="gameArea"></div>
-  </div>
-
-  <script>
-    let depWallet = parseInt(localStorage.getItem('dep1008'));
-    let winWallet = parseInt(localStorage.getItem('win1008'));
-    if (isNaN(depWallet)) depWallet = 50;
-    if (isNaN(winWallet)) winWallet = 0;
-
-    function refreshUI() {
-      localStorage.setItem('dep1008', depWallet);
-      localStorage.setItem('win1008', winWallet);
-      document.getElementById('depBal').innerText = depWallet;
-      document.getElementById('winBal').innerText = winWallet;
-      document.getElementById('totalBal').innerText = depWallet + winWallet;
-      document.getElementById('modalWinBal').innerText = winWallet;
-    }
-    refreshUI();
-
-    const gameDefs = [
-      // 10 Action (Tap Speed)
-      ["Fast Tap 1008","⚡","Action",10,18,"tap",16],["Turbo Clicker","🚀","Action",10,18,"tap",18],["Cricket Smash","🏏","Action",20,36,"tap",20],["Boxing Punch","🥊","Action",10,18,"tap",17],["Car Nitro","🏎️","Action",15,27,"tap",19],["Balloon Pop","🎈","Action",10,18,"tap",16],["Hammer Hit","🔨","Action",20,36,"tap",20],["Rocket Boost","🛸","Action",10,18,"tap",17],["Sprint Run","🏃","Action",15,27,"tap",18],["Goal Kick","⚽","Action",10,18,"tap",16],
-      // 10 Math
-      ["Math Turbo","🧠","Math",10,18,"math","add"],["Quick Multiply","✖️","Math",15,27,"math","mul"],["Minus Master","➖","Math",10,18,"math","sub"],["Number Rush","🔢","Math",20,36,"math","add"],["Speed Algebra","📐","Math",10,18,"math","mul"],["Coin Counter","🪙","Math",10,18,"math","add"],["Fast Divide","➗","Math",15,27,"math","sub"],["Score Calc","📊","Math",10,18,"math","add"],["Brain Sum","💡","Math",20,36,"math","mul"],["Digit Sprint","🔟","Math",10,18,"math","sub"],
-      // 10 Puzzle (Odd One Out)
-      ["Odd Emoji","🧩","Puzzle",10,18,"odd",["🍎","🍏"]],["Card Spotter","🃏","Puzzle",15,27,"odd",["♠️","♣️"]],["Crown Hunt","👑","Puzzle",10,18,"odd",["👑","👒"]],["Gem Finder","💎","Puzzle",20,36,"odd",["💎","🔷"]],["Animal Track","🐯","Puzzle",10,18,"odd",["🐯","🦁"]],["Fruit Slice","🍉","Puzzle",10,18,"odd",["🍊","🍋"]],["Star Quest","⭐","Puzzle",15,27,"odd",["⭐","🌟"]],["Dice Spot","🎲","Puzzle",10,18,"odd",["⚀","⚁"]],["Lock Pick","🔐","Puzzle",20,36,"odd",["🔒","🔓"]],["Planet Scan","🪐","Puzzle",10,18,"odd",["🌍","🌎"]],
-      // 10 Memory (Number Recall)
-      ["Pin Memory","🔐","Memory",10,18,"mem",4],["Code Breaker","💻","Memory",15,27,"mem",5],["Vault PIN","🏦","Memory",20,36,"mem",5],["Card Sequence","🎴","Memory",10,18,"mem",4],["Secret OTP","📲","Memory",10,18,"mem",4],["Safe Locker","🛡️","Memory",15,27,"mem",5],["Brain Recall","🧬","Memory",10,18,"mem",4],["Number Flash","⚡","Memory",20,36,"mem",5],["Digit Spy","🕵️","Memory",10,18,"mem",4],["Mind Matrix","🔮","Memory",15,27,"mem",5],
-      // 10 Reflex (Target Hit)
-      ["Color Reflex","🎯","Reflex",10,18,"ref","🟢"],["Archery Shot","🏹","Reflex",15,27,"ref","🎯"],["Bomb Defuse","💣","Reflex",20,36,"ref","✂️"],["Fish Catch","🎣","Reflex",10,18,"ref","🐟"],["Dart Bullseye","📍","Reflex",10,18,"ref","🔴"],["Space Laser","👾","Reflex",15,27,"ref","🛸"],["Mole Whack","🐹","Reflex",10,18,"ref","🐹"],["Knife Hit","🗡️","Reflex",20,36,"ref","🍎"],["Gold Grab","💰","Reflex",10,18,"ref","💰"],["Ninja Cut","🥷","Reflex",15,27,"ref","🍉"]
-    ];
-
-    const games = gameDefs.map((g, i) => ({
-      id: i + 1, name: g[0], icon: g[1], cat: g[2], entry: g[3], win: g[4], type: g[5], param: g[6]
-    }));
-
-    let currentCat = 'All';
-    function setCat(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGames();
-    }
-
-    function renderGames() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = games.filter(g => (currentCat === 'All' || g.cat === currentCat) && g.name.toLowerCase().includes(q));
-      document.getElementById('countLabel').innerText = filtered.length + " Games";
-      const list = document.getElementById('gamesList');
-      list.innerHTML = filtered.map(g => `
-        <div class="game-card">
-          <div class="game-icon">${g.icon}</div>
-          <div class="game-title">${g.name}</div>
-          <div class="game-prize">Entry ₹${g.entry} • Win ₹${g.win}</div>
-          <button class="play-btn" onclick="startGame(${g.id})">Play Now</button>
-        </div>`).join('');
-    }
-    renderGames();
-
-    function openAddCash() { document.getElementById('cashModal').style.display = 'flex'; }
-    function openWithdraw() { refreshUI(); document.getElementById('withdrawModal').style.display = 'flex'; }
-    function closeModals() {
-      document.getElementById('cashModal').style.display = 'none';
-      document.getElementById('withdrawModal').style.display = 'none';
-      document.getElementById('gameModal').style.display = 'none';
-    }
-
-    function addMoney() {
-      const val = parseInt(document.getElementById('addAmount').value);
-      if (val >= 10) {
-        depWallet += val;
-        refreshUI();
-        alert("₹" + val + " Deposit Wallet mein add ho gaye!");
-        closeModals();
-      }
-    }
-
-    function requestWithdraw() {
-      const upi = document.getElementById('upiId').value.trim();
-      const amt = parseInt(document.getElementById('withdrawAmt').value);
-      if (!upi || !upi.includes('@')) { alert("Sahi UPI ID dalein (jaise 9876543210@ybl)"); return; }
-      if (isNaN(amt) || amt < 50) { alert("Minimum ₹50 withdraw kar sakte hain."); return; }
-      if (amt > winWallet) { alert("Aapke Winnings wallet mein itna balance nahi hai!"); return; }
-      winWallet -= amt;
-      refreshUI();
-      alert("✅ ₹" + amt + " ki Withdraw request (" + upi + ") submit ho gayi hai!");
-      closeModals();
-    }
-
-    function finishGame(won, winAmt, loseMsg) {
-      if (won) {
-        winWallet += winAmt;
-        refreshUI();
-        alert("🎉 Jeet Gaye! ₹" + winAmt + " Winnings mein add ho gaye!");
-      } else {
-        alert(loseMsg || "❌ Haar Gaye! Agli baar tez koshish karein.");
-      }
-      closeModals();
-    }
-
-    function startGame(id) {
-      const g = games.find(x => x.id === id);
-      if ((depWallet + winWallet) < g.entry) { alert("Balance kam hai! Pehle paise add karein."); return; }
-      if (depWallet >= g.entry) { depWallet -= g.entry; }
-      else { let rem = g.entry - depWallet; depWallet = 0; winWallet -= rem; }
-      refreshUI();
-
-      const area = document.getElementById('gameArea');
-      document.getElementById('gameModal').style.display = 'flex';
-
-      if (g.type === "tap") {
-        let clicks = 0, target = g.param;
-        area.innerHTML = `<h3>${g.icon} ${g.name}</h3><p class="note">5 Second mein ${target} bar tap karein!</p><p id="cnt" style="font-size:28px;margin:14px 0;">0 / ${target}</p><button class="play-btn" id="tapBtn" style="padding:16px;font-size:18px;">TAP FAST!</button>`;
-        document.getElementById('tapBtn').onclick = () => {
-          clicks++;
-          document.getElementById('cnt').innerText = clicks + " / " + target;
-        };
-        setTimeout(() => finishGame(clicks >= target, g.win, "⏱️ Time Up! Sirf " + clicks + " tap hue."), 5000);
-
-      } else if (g.type === "math") {
-        let a = Math.floor(Math.random() * 15) + 6, b = Math.floor(Math.random() * 12) + 4, ans, sym;
-        if (g.param === "mul") { a = Math.floor(Math.random() * 9) + 3; b = Math.floor(Math.random() * 9) + 3; ans = a * b; sym = "×"; }
-        else if (g.param === "sub") { ans = a - b; sym = "-"; }
-        else { ans = a + b; sym = "+"; }
-        area.innerHTML = `<h3>${g.icon} ${g.name}</h3><p class="note">6 Second mein jawab dein!</p><p style="font-size:26px;margin:14px 0;">${a} ${sym} ${b} = ?</p><input type="number" id="ansInp" /><button class="play-btn" id="subMath">Submit</button>`;
-        let done = false;
-        document.getElementById('subMath').onclick = () => {
-          if (done) return; done = true;
-          const v = parseInt(document.getElementById('ansInp').value);
-          finishGame(v === ans, g.win, "❌ Galat! Sahi jawab tha: " + ans);
-        };
-        setTimeout(() => { if (!done) { done = true; finishGame(false, 0, "⏱️ Time Up!"); } }, 6000);
-
-      } else if (g.type === "odd") {
-        const [same, diff] = g.param;
-        const oddIdx = Math.floor(Math.random() * 9);
-        let btns = "";
-        for (let i = 0; i < 9; i++) {
-          btns += `<button class="opt-btn" onclick="checkOdd(${i === oddIdx}, ${g.win})">${i === oddIdx ? diff : same}</button>`;
-        }
-        area.innerHTML = `<h3>${g.icon} ${g.name}</h3><p class="note">Alag wala icon chunein (4 Sec)!</p><div class="grid-opts">${btns}</div>`;
-        window.oddDone = false;
-        window.checkOdd = (ok, w) => { if (window.oddDone) return; window.oddDone = true; finishGame(ok, w, "❌ Galat icon chuna!"); };
-        setTimeout(() => { if (!window.oddDone) { window.oddDone = true; finishGame(false, 0, "⏱️ Time Up!"); } }, 4000);
-
-      } else if (g.type === "mem") {
-        const min = Math.pow(10, g.param - 1);
-        const code = Math.floor(min + Math.random() * 9 * min);
-        area.innerHTML = `<h3>${g.icon} ${g.name}</h3><p class="note">Is number ko yaad rakhein (2.5 Sec)!</p><p style="font-size:32px;letter-spacing:4px;margin:18px 0;color:#4ade80;"><b>${code}</b></p>`;
-        setTimeout(() => {
-          area.innerHTML = `<h3>${g.icon} Number Type Karein!</h3><input type="number" id="memInp" placeholder="Yaad kiya hua number" /><button class="play-btn" id="subMem">Verify</button>`;
-          document.getElementById('subMem').onclick = () => {
-            const v = parseInt(document.getElementById('memInp').value);
-            finishGame(v === code, g.win, "❌ Galat Number! Sahi code tha: " + code);
-          };
-        }, 2500);
-
-      } else {
-        const target = g.param;
-        const hitIdx = Math.floor(Math.random() * 9);
-        let btns = "";
-        for (let i = 0; i < 9; i++) {
-          btns += `<button class="opt-btn" onclick="checkRef(${i === hitIdx}, ${g.win})">${i === hitIdx ? target : "⬛"}</button>`;
-        }
-        area.innerHTML = `<h3>${g.icon} ${g.name}</h3><p class="note">Jaldi ${target} par tap karein (3 Sec)!</p><div class="grid-opts">${btns}</div>`;
-        window.refDone = false;
-        window.checkRef = (ok, w) => { if (window.refDone) return; window.refDone = true; finishGame(ok, w, "❌ Miss ho gaya!"); };
-        setTimeout(() => { if (!window.refDone) { window.refDone = true; finishGame(false, 0, "⏱️ Bahut der kar di!"); } }, 3000);
-      }
-    }
-  </script>
-</body>
-</html>
+  <header
+    
