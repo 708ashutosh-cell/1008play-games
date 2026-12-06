@@ -7,11 +7,13 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body { background: #0f172a; color: #fff; padding-bottom: 70px; }
-    header { background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    header { background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
     .logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-    .wallet-box { background: rgba(0,0,0,0.3); padding: 8px 14px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-weight: bold; }
-    .add-btn { background: #22c55e; color: #fff; border: none; padding: 4px 10px; border-radius: 12px; font-weight: bold; cursor: pointer; }
-    .banner { margin: 16px; background: linear-gradient(90deg, #ec4899, #f59e0b); padding: 18px; border-radius: 16px; text-align: center; }
+    .wallet-actions { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+    .add-btn { background: #22c55e; color: #fff; border: none; padding: 5px 10px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
+    .withdraw-btn { background: #f59e0b; color: #0f172a; border: none; padding: 5px 10px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
+    .wallet-strip { background: #1e293b; margin: 12px 16px 0; padding: 10px 14px; border-radius: 12px; display: flex; justify-content: space-between; font-size: 13px; border: 1px solid #334155; }
+    .banner { margin: 12px 16px; background: linear-gradient(90deg, #ec4899, #f59e0b); padding: 16px; border-radius: 16px; text-align: center; }
     .banner h2 { font-size: 18px; margin-bottom: 4px; }
     .banner p { font-size: 13px; opacity: 0.9; }
     .section-title { margin: 16px 16px 10px; font-size: 16px; color: #cbd5e1; }
@@ -23,19 +25,26 @@
     .play-btn { background: #6366f1; color: white; border: none; width: 100%; padding: 8px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 20px; z-index: 50; }
     .modal-box { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 360px; text-align: center; }
-    .modal-box input { width: 100%; padding: 10px; margin: 12px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; text-align: center; }
+    .modal-box input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; text-align: center; }
     .close-btn { background: #ef4444; margin-top: 8px; }
+    .note { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">🎮 1008</div>
-    <div class="wallet-box">
-      <span>₹<span id="balance">50</span></span>
+    <div class="wallet-actions">
+      <span>₹<span id="totalBal">50</span></span>
       <button class="add-btn" onclick="openAddCash()">+ Add</button>
+      <button class="withdraw-btn" onclick="openWithdraw()">Withdraw</button>
     </div>
   </header>
+
+  <div class="wallet-strip">
+    <span>Deposit: <b>₹<span id="depBal">50</span></b></span>
+    <span style="color:#4ade80;">Winnings (Withdrawable): <b>₹<span id="winBal">0</span></b></span>
+  </div>
 
   <div class="banner">
     <h2>50+ Casual Games Arena</h2>
@@ -49,8 +58,20 @@
   <div class="modal" id="cashModal">
     <div class="modal-box">
       <h3>Wallet Mein Paise Add Karein</h3>
-      <input type="number" id="addAmount" value="50" min="10" />
+      <input type="number" id="addAmount" value="50" min="10" placeholder="Amount (₹)" />
       <button class="play-btn" style="background:#22c55e" onclick="addMoney()">Add Cash (Demo)</button>
+      <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Withdraw Modal -->
+  <div class="modal" id="withdrawModal">
+    <div class="modal-box">
+      <h3>💸 Paise Withdraw Karein</h3>
+      <p class="note">Available Winnings: <b>₹<span id="modalWinBal">0</span></b> (Min ₹50)</p>
+      <input type="text" id="upiId" placeholder="Apna UPI ID dalein (e.g. name@upi)" />
+      <input type="number" id="withdrawAmt" placeholder="Amount (Min ₹50)" min="50" />
+      <button class="play-btn" style="background:#f59e0b; color:#0f172a;" onclick="requestWithdraw()">Withdraw Now</button>
       <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
     </div>
   </div>
@@ -61,8 +82,20 @@
   </div>
 
   <script>
-    let wallet = parseInt(localStorage.getItem('wallet1008')) || 50;
-    document.getElementById('balance').innerText = wallet;
+    let depWallet = parseInt(localStorage.getItem('dep1008'));
+    let winWallet = parseInt(localStorage.getItem('win1008'));
+    if (isNaN(depWallet)) depWallet = 50;
+    if (isNaN(winWallet)) winWallet = 0;
+
+    function refreshUI() {
+      localStorage.setItem('dep1008', depWallet);
+      localStorage.setItem('win1008', winWallet);
+      document.getElementById('depBal').innerText = depWallet;
+      document.getElementById('winBal').innerText = winWallet;
+      document.getElementById('totalBal').innerText = depWallet + winWallet;
+      document.getElementById('modalWinBal').innerText = winWallet;
+    }
+    refreshUI();
 
     const games = [
       { id: 1, name: "Fast Tap 1008", icon: "⚡", entry: 10, win: 18, type: "tap" },
@@ -82,31 +115,45 @@
         </div>`;
     });
 
-    function updateWallet(amt) {
-      wallet += amt;
-      localStorage.setItem('wallet1008', wallet);
-      document.getElementById('balance').innerText = wallet;
-    }
-
     function openAddCash() { document.getElementById('cashModal').style.display = 'flex'; }
+    function openWithdraw() { refreshUI(); document.getElementById('withdrawModal').style.display = 'flex'; }
     function closeModals() {
       document.getElementById('cashModal').style.display = 'none';
+      document.getElementById('withdrawModal').style.display = 'none';
       document.getElementById('gameModal').style.display = 'none';
     }
 
     function addMoney() {
       const val = parseInt(document.getElementById('addAmount').value);
       if (val >= 10) {
-        updateWallet(val);
-        alert("₹" + val + " Wallet mein add ho gaye!");
+        depWallet += val;
+        refreshUI();
+        alert("₹" + val + " Deposit Wallet mein add ho gaye!");
         closeModals();
       }
     }
 
+    function requestWithdraw() {
+      const upi = document.getElementById('upiId').value.trim();
+      const amt = parseInt(document.getElementById('withdrawAmt').value);
+      if (!upi || !upi.includes('@')) { alert("Sahi UPI ID dalein (jaise 9876543210@ybl)"); return; }
+      if (isNaN(amt) || amt < 50) { alert("Minimum ₹50 withdraw kar sakte hain."); return; }
+      if (amt > winWallet) { alert("Aapke Winnings wallet mein itna balance nahi hai!"); return; }
+
+      winWallet -= amt;
+      refreshUI();
+      alert("✅ ₹" + amt + " ki Withdraw request (" + upi + ") submit ho gayi hai! 24 ghante mein transfer ho jayega.");
+      closeModals();
+    }
+
     function startGame(id) {
       const g = games.find(x => x.id === id);
-      if (wallet < g.entry) { alert("Balance kam hai! Pehle paise add karein."); return; }
-      updateWallet(-g.entry);
+      if ((depWallet + winWallet) < g.entry) { alert("Balance kam hai! Pehle paise add karein."); return; }
+      
+      if (depWallet >= g.entry) { depWallet -= g.entry; }
+      else { let rem = g.entry - depWallet; depWallet = 0; winWallet -= rem; }
+      refreshUI();
+
       const area = document.getElementById('gameArea');
       document.getElementById('gameModal').style.display = 'flex';
 
@@ -118,7 +165,7 @@
           document.getElementById('cnt').innerText = clicks + " / 15";
         };
         setTimeout(() => {
-          if (clicks >= 15) { updateWallet(g.win); alert("🎉 Jeet Gaye! ₹" + g.win + " mile!"); }
+          if (clicks >= 15) { winWallet += g.win; refreshUI(); alert("🎉 Jeet Gaye! ₹" + g.win + " Winnings mein mile!"); }
           else { alert("⏱️ Time Up! Thoda aur tez koshish karein."); }
           closeModals();
         }, 5000);
@@ -131,7 +178,7 @@
 
     function checkAns(correct, winAmt) {
       const userAns = parseInt(document.getElementById('ans').value);
-      if (userAns === correct) { updateWallet(winAmt); alert("🎉 Sahi Jawab! ₹" + winAmt + " mile!"); }
+      if (userAns === correct) { winWallet += winAmt; refreshUI(); alert("🎉 Sahi Jawab! ₹" + winAmt + " Winnings mein mile!"); }
       else { alert("❌ Galat Jawab! Sahi jawab tha: " + correct); }
       closeModals();
     }
