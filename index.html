@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1008 Games - Play & Win</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #fff; padding-bottom: 70px; }
+    header { background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+    .wallet-box { background: rgba(0,0,0,0.3); padding: 8px 14px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-weight: bold; }
+    .add-btn { background: #22c55e; color: #fff; border: none; padding: 4px 10px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+    .banner { margin: 16px; background: linear-gradient(90deg, #ec4899, #f59e0b); padding: 18px; border-radius: 16px; text-align: center; }
+    .banner h2 { font-size: 18px; margin-bottom: 4px; }
+    .banner p { font-size: 13px; opacity: 0.9; }
+    .section-title { margin: 16px 16px 10px; font-size: 16px; color: #cbd5e1; }
+    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
+    .game-card { background: #1e293b; border-radius: 14px; padding: 14px; text-align: center; border: 1px solid #334155; }
+    .game-icon { font-size: 36px; margin-bottom: 8px; }
+    .game-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+    .game-prize { font-size: 12px; color: #4ade80; margin-bottom: 10px; }
+    .play-btn { background: #6366f1; color: white; border: none; width: 100%; padding: 8px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 20px; z-index: 50; }
+    .modal-box { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 360px; text-align: center; }
+    .modal-box input { width: 100%; padding: 10px; margin: 12px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; text-align: center; }
+    .close-btn { background: #ef4444; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎮 1008</div>
+    <div class="wallet-box">
+      <span>₹<span id="balance">50</span></span>
+      <button class="add-btn" onclick="openAddCash()">+ Add</button>
+    </div>
+  </header>
+
+  <div class="banner">
+    <h2>50+ Casual Games Arena</h2>
+    <p>Entry ₹10 Lagayein Aur Jeetein ₹18 Instant!</p>
+  </div>
+
+  <div class="section-title">🔥 Popular Casual Games</div>
+  <div class="games-grid" id="gamesList"></div>
+
+  <!-- Add Cash Modal -->
+  <div class="modal" id="cashModal">
+    <div class="modal-box">
+      <h3>Wallet Mein Paise Add Karein</h3>
+      <input type="number" id="addAmount" value="50" min="10" />
+      <button class="play-btn" style="background:#22c55e" onclick="addMoney()">Add Cash (Demo)</button>
+      <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Game Play Modal -->
+  <div class="modal" id="gameModal">
+    <div class="modal-box" id="gameArea"></div>
+  </div>
+
+  <script>
+    let wallet = parseInt(localStorage.getItem('wallet1008')) || 50;
+    document.getElementById('balance').innerText = wallet;
+
+    const games = [
+      { id: 1, name: "Fast Tap 1008", icon: "⚡", entry: 10, win: 18, type: "tap" },
+      { id: 2, name: "Lucky Number", icon: "🎲", entry: 10, win: 18, type: "guess" },
+      { id: 3, name: "Math Turbo", icon: "🧠", entry: 10, win: 18, type: "math" },
+      { id: 4, name: "Color Reflex", icon: "🎯", entry: 10, win: 18, type: "reflex" }
+    ];
+
+    const list = document.getElementById('gamesList');
+    games.forEach(g => {
+      list.innerHTML += `
+        <div class="game-card">
+          <div class="game-icon">${g.icon}</div>
+          <div class="game-title">${g.name}</div>
+          <div class="game-prize">Entry ₹${g.entry} • Win ₹${g.win}</div>
+          <button class="play-btn" onclick="startGame(${g.id})">Play Now</button>
+        </div>`;
+    });
+
+    function updateWallet(amt) {
+      wallet += amt;
+      localStorage.setItem('wallet1008', wallet);
+      document.getElementById('balance').innerText = wallet;
+    }
+
+    function openAddCash() { document.getElementById('cashModal').style.display = 'flex'; }
+    function closeModals() {
+      document.getElementById('cashModal').style.display = 'none';
+      document.getElementById('gameModal').style.display = 'none';
+    }
+
+    function addMoney() {
+      const val = parseInt(document.getElementById('addAmount').value);
+      if (val >= 10) {
+        updateWallet(val);
+        alert("₹" + val + " Wallet mein add ho gaye!");
+        closeModals();
+      }
+    }
+
+    function startGame(id) {
+      const g = games.find(x => x.id === id);
+      if (wallet < g.entry) { alert("Balance kam hai! Pehle paise add karein."); return; }
+      updateWallet(-g.entry);
+      const area = document.getElementById('gameArea');
+      document.getElementById('gameModal').style.display = 'flex';
+
+      if (g.type === "tap") {
+        let clicks = 0;
+        area.innerHTML = `<h3>⚡ 5 Second Mein 15 Bar Tap Karein!</h3><p id="cnt" style="font-size:28px;margin:15px 0;">0 / 15</p><button class="play-btn" id="tapBtn">TAP FAST!</button>`;
+        document.getElementById('tapBtn').onclick = () => {
+          clicks++;
+          document.getElementById('cnt').innerText = clicks + " / 15";
+        };
+        setTimeout(() => {
+          if (clicks >= 15) { updateWallet(g.win); alert("🎉 Jeet Gaye! ₹" + g.win + " mile!"); }
+          else { alert("⏱️ Time Up! Thoda aur tez koshish karein."); }
+          closeModals();
+        }, 5000);
+      } else {
+        const a = Math.floor(Math.random() * 15) + 5;
+        const b = Math.floor(Math.random() * 15) + 5;
+        area.innerHTML = `<h3>🧠 Jaldi Jawab Dein!</h3><p style="font-size:24px;margin:15px 0;">${a} + ${b} = ?</p><input type="number" id="ans" /><button class="play-btn" onclick="checkAns(${a+b}, ${g.win})">Submit</button>`;
+      }
+    }
+
+    function checkAns(correct, winAmt) {
+      const userAns = parseInt(document.getElementById('ans').value);
+      if (userAns === correct) { updateWallet(winAmt); alert("🎉 Sahi Jawab! ₹" + winAmt + " mile!"); }
+      else { alert("❌ Galat Jawab! Sahi jawab tha: " + correct); }
+      closeModals();
+    }
+  </script>
+</body>
+</html>
