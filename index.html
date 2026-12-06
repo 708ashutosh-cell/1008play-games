@@ -8,12 +8,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
     body { background: #140826; color: #fff; padding-bottom: 80px; }
 
-    /* Login Overlay */
     #loginScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #4c1d95, #140826); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; z-index: 100; text-align: center; }
     .login-logo { background: linear-gradient(135deg, #fbbf24, #d97706); color: #140826; font-weight: 900; font-size: 32px; padding: 12px 24px; border-radius: 18px; margin-bottom: 14px; box-shadow: 0 0 25px rgba(251,191,36,0.5); }
     .google-btn { background: #fff; color: #1f2937; border: none; padding: 14px 24px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-top: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
 
-    /* Header */
     header { background: linear-gradient(135deg, #2b0f54, #4c1d95); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #6d28d9; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
     .brand { display: flex; align-items: center; gap: 8px; }
     .logo-badge { background: linear-gradient(135deg, #fbbf24, #d97706); color: #140826; font-weight: 900; padding: 4px 10px; border-radius: 10px; font-size: 16px; }
@@ -24,7 +22,6 @@
     .wallet-pill { background: rgba(0,0,0,0.45); border: 1px solid #fbbf24; padding: 5px 9px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: bold; font-size: 13px; color: #fde68a; }
     .plus-btn { background: #22c55e; color: #fff; border: none; width: 20px; height: 20px; border-radius: 50%; font-weight: 900; cursor: pointer; font-size: 13px; }
 
-    /* Banner & Cats */
     .hero-banner { margin: 14px; background: linear-gradient(120deg, #7c3aed, #db2777, #f59e0b); padding: 16px; border-radius: 18px; box-shadow: 0 6px 20px rgba(219,39,119,0.35); }
     .hero-banner h2 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
     .hero-banner p { font-size: 12px; opacity: 0.95; margin-bottom: 10px; }
@@ -47,7 +44,6 @@
     .game-prize { font-size: 11px; color: #fbbf24; font-weight: 700; margin-bottom: 10px; }
     .play-btn { background: linear-gradient(90deg, #22c55e, #16a34a); color: #fff; border: none; width: 100%; padding: 9px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px; }
 
-    /* Tabs */
     .tab-page { display: none; padding: 14px; }
     .tab-page.active { display: block; }
     .card-box { background: #241142; border: 1px solid #5b21b6; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
@@ -60,7 +56,6 @@
     .nav-item span.ico { font-size: 20px; }
     .nav-item.active { color: #fbbf24; }
 
-    /* Modals */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
     .modal-box { background: #241142; padding: 20px; border-radius: 18px; width: 100%; max-width: 360px; text-align: center; border: 2px solid #fbbf24; }
     .modal-box input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 10px; border: 1px solid #6d28d9; background: #140826; color: #fff; font-size: 15px; text-align: center; }
@@ -71,7 +66,6 @@
 </head>
 <body>
 
-  <!-- Google Login Screen -->
   <div id="loginScreen">
     <div class="login-logo">LuckyMo</div>
     <h2>India's #1 Skill Gaming Arena</h2>
@@ -82,7 +76,6 @@
     <p id="loginStatus" style="font-size:12px;color:#fbbf24;margin-top:12px;"></p>
   </div>
 
-  <!-- Top Header -->
   <header>
     <div class="brand">
       <div class="logo-badge">LuckyMo</div>
@@ -100,7 +93,6 @@
     </div>
   </header>
 
-  <!-- TAB 1: HOME -->
   <div id="homeTab" class="tab-page active" style="padding:0;">
     <div class="hero-banner">
       <h2>🔥 LuckyMo Skill Arena</h2>
@@ -124,7 +116,6 @@
     <div class="games-grid" id="gamesList"></div>
   </div>
 
-  <!-- TAB 2: REFER & EARN -->
   <div id="referTab" class="tab-page">
     <div class="hero-banner" style="margin:0 0 14px;">
       <h2>🤝 Refer & Earn ₹50 Per Friend!</h2>
@@ -137,7 +128,6 @@
     </div>
   </div>
 
-  <!-- TAB 3: WALLET -->
   <div id="walletTab" class="tab-page">
     <div class="card-box">
       <h3 style="color:#fbbf24;margin-bottom:10px;">💰 My LuckyMo Wallet</h3>
@@ -161,7 +151,6 @@
     <button class="play-btn" style="background:#3b1c6e;" id="logoutBtn">🚪 Logout Account</button>
   </div>
 
-  <!-- Bottom Nav -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="navHome" onclick="switchTab('homeTab', this)">
       <span class="ico">🎮</span><span>LuckyMo World</span>
@@ -174,7 +163,6 @@
     </button>
   </nav>
 
-  <!-- Modals -->
   <div class="modal" id="cashModal">
     <div class="modal-box">
       <h3 style="color:#fbbf24;">💳 Add Cash to Wallet</h3>
@@ -208,10 +196,9 @@
     <div class="modal-box" id="gameArea"></div>
   </div>
 
-  <!-- Firebase Live Integration -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -245,12 +232,16 @@
       await updateDoc(doc(db, "users", currentUser.uid), { dep, win, bon, lastSpin });
     }
 
+    getRedirectResult(auth).catch((e) => {
+      document.getElementById('loginStatus').innerText = "Error: " + e.message;
+    });
+
     document.getElementById('googleLoginBtn').onclick = async () => {
       document.getElementById('loginStatus').innerText = "Google Login khul raha hai...";
       try {
         await signInWithPopup(auth, provider);
       } catch (e) {
-        document.getElementById('loginStatus').innerText = "Error: " + e.message;
+        await signInWithRedirect(auth, provider);
       }
     };
 
@@ -277,7 +268,6 @@
       }
     });
 
-    // Attach global handlers
     window.addMoney = async () => {
       const val = parseInt(document.getElementById('addAmount').value);
       if (val >= 10) {
@@ -330,7 +320,6 @@
     };
   </script>
 
-  <!-- Games & UI Logic -->
   <script>
     const uniqueGames = [
       { id:1, name:"Cricket Super Over", icon:"🏏", cat:"Action", entry:10, win:18, players:"340 playing", type:"tap", target:16 },
