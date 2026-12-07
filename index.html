@@ -1,306 +1,493 @@
-<!-- Mobile Number Login Modal -->
-<div id="mobileLoginModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
-  <div style="background:#18122B;color:#fff;padding:24px;border-radius:16px;width:100%;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,0.5);">
-    <h2 style="margin:0 0 8px;font-size:20px;">LuckyMo Mobile Login</h2>
-    <p style="margin:0 0 16px;font-size:13px;color:#ccc;">Apna 10-digit mobile number daal kar aage badhein</p>
-
-    <div id="phoneStep">
-      <input id="mobileInput" type="tel" maxlength="10" placeholder="10-digit mobile number"
-        style="width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0f0a1f;color:#fff;font-size:15px;box-sizing:border-box;margin-bottom:12px;">
-      <button id="sendOtpBtn" type="button"
-        style="width:100%;padding:12px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;">
-        Send OTP & Login
-      </button>
-    </div>
-
-    <div id="otpStep" style="display:none;margin-top:12px;">
-      <input id="otpInput" type="tel" maxlength="6" placeholder="OTP daalein (test ke liye 1234)"
-        style="width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0f0a1f;color:#fff;font-size:15px;box-sizing:border-box;margin-bottom:12px;">
-      <button id="verifyOtpBtn" type="button"
-        style="width:100%;padding:12px;border:none;border-radius:10px;background:#eab308;color:#000;font-size:15px;font-weight:bold;cursor:pointer;">
-        Verify & Enter LuckyMo
-      </button>
-    </div>
-
-    <p id="loginMsg" style="margin:10px 0 0;font-size:12px;color:#f87171;"></p>
-  </div>
-</div>
-
-<script>
-(function() {
-  const modal = document.getElementById("mobileLoginModal");
-  const phoneInput = document.getElementById("mobileInput");
-  const sendOtpBtn = document.getElementById("sendOtpBtn");
-  const otpStep = document.getElementById("otpStep");
-  const otpInput = document.getElementById("otpInput");
-  const verifyOtpBtn = document.getElementById("verifyOtpBtn");
-  const loginMsg = document.getElementById("loginMsg");
-
-  // Agar user pehle se login hai toh modal turant hide karein
-  if (localStorage.getItem("luckymo_phone")) {
-    modal.style.display = "none";
-  }
-
-  sendOtpBtn.addEventListener("click", function() {
-    const phone = phoneInput.value.replace(/\D/g, "");
-    if (phone.length !== 10) {
-      loginMsg.textContent = "Kripya sahi 10-digit mobile number daalein.";
-      return;
-    }
-    loginMsg.style.color = "#4ade80";
-    loginMsg.textContent = "OTP bhej diya gaya hai (Demo OTP: 1234).";
-    otpStep.style.display = "block";
-  });
-
-  verifyOtpBtn.addEventListener("click", function() {
-    const phone = phoneInput.value.replace(/\D/g, "");
-    const otp = otpInput.value.trim();
-    if (phone.length !== 10) {
-      loginMsg.style.color = "#f87171";
-      loginMsg.textContent = "Mobile number 10 digit ka hona chahiye.";
-      return;
-    }
-    if (otp.length < 4) {
-      loginMsg.style.color = "#f87171";
-      loginMsg.textContent = "Kripya OTP daalein.";
-      return;
-    }
-    localStorage.setItem("luckymo_phone", phone);
-    modal.style.display = "none";
-  });
-})();
-</script>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1008 - WinZO Style Gaming Arena</title>
+  <title>LuckyMo - 30 Games Arena</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: #140826; color: #fff; padding-bottom: 80px; }
-    
-    /* WinZO Top Header */
-    header { background: linear-gradient(135deg, #2b0f54, #4c1d95); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #6d28d9; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .logo-badge { background: linear-gradient(135deg, #fbbf24, #d97706); color: #140826; font-weight: 900; padding: 4px 10px; border-radius: 10px; font-size: 18px; box-shadow: 0 0 10px rgba(251,191,36,0.5); }
-    .vip-tag { font-size: 11px; color: #fde68a; font-weight: 700; }
-    
-    .top-right { display: flex; align-items: center; gap: 8px; }
-    .spin-pill { background: linear-gradient(90deg, #ec4899, #f43f5e); border: none; color: #fff; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-    
-    .wallet-pill { background: rgba(0,0,0,0.45); border: 1px solid #fbbf24; padding: 5px 10px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: bold; font-size: 13px; color: #fde68a; }
-    .plus-btn { background: #22c55e; color: #fff; border: none; width: 22px; height: 22px; border-radius: 50%; font-weight: 900; cursor: pointer; font-size: 14px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0d071b; color: #ffffff; min-height: 100vh; padding-bottom: 76px; }
 
-    /* Promo Carousel Banner */
-    .hero-banner { margin: 14px; background: linear-gradient(120deg, #7c3aed, #db2777, #f59e0b); padding: 16px; border-radius: 18px; position: relative; overflow: hidden; box-shadow: 0 6px 20px rgba(219,39,119,0.35); }
-    .hero-banner h2 { font-size: 18px; font-weight: 800; margin-bottom: 4px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-    .hero-banner p { font-size: 12px; opacity: 0.95; margin-bottom: 10px; }
-    .hero-cta { background: #fbbf24; color: #140826; border: none; padding: 7px 14px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: #170e2e; border-bottom: 1px solid #2e1d59;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #14091f; font-weight: 800; padding: 6px 10px; border-radius: 10px; font-size: 15px;
+    }
+    .user-info { font-size: 12px; color: #d8b4fe; }
+    .wallet-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #251647; border: 1px solid #4c2d8c; padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .logout-btn {
+      background: #2b1a4d; color: #fca5a5; border: 1px solid #5b2842;
+      padding: 6px 9px; border-radius: 8px; font-size: 11px; cursor: pointer;
+    }
 
-    /* Category Pills */
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 0 14px 12px; scrollbar-width: none; }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-btn { background: #241142; color: #d8b4fe; border: 1px solid #4c1d95; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
-    .cat-btn.active { background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #140826; border-color: #fbbf24; }
+    /* APK Banner */
+    .apk-strip {
+      margin: 12px; background: linear-gradient(90deg, #15803d, #16a34a);
+      border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .apk-strip a {
+      background: #ffffff; color: #14532d; text-decoration: none;
+      font-weight: 800; font-size: 12px; padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+    }
 
-    /* WinZO Style Game Cards */
-    .sec-head { margin: 4px 14px 10px; display: flex; justify-content: space-between; align-items: center; }
-    .sec-head h3 { font-size: 15px; color: #fde68a; }
-    .live-badge { font-size: 11px; color: #4ade80; background: rgba(34,197,94,0.15); padding: 3px 8px; border-radius: 10px; }
-    
-    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
-    .game-card { background: linear-gradient(180deg, #2a144d, #1c0c36); border-radius: 16px; padding: 12px; text-align: center; border: 1px solid #5b21b6; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-    .players-tag { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.5); font-size: 10px; padding: 2px 6px; border-radius: 8px; color: #4ade80; }
-    .game-icon { font-size: 38px; margin: 12px 0 6px; }
-    .game-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; color: #fff; }
-    .game-prize { font-size: 11px; color: #fbbf24; font-weight: 700; margin-bottom: 10px; }
-    .play-btn { background: linear-gradient(90deg, #22c55e, #16a34a); color: #fff; border: none; width: 100%; padding: 9px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13px; box-shadow: 0 3px 0 #15803d; }
+    /* Hero Card */
+    .hero {
+      margin: 0 12px 12px; padding: 16px; border-radius: 16px;
+      background: linear-gradient(135deg, #7e22ce, #db2777, #ea580c);
+    }
+    .hero h1 { font-size: 19px; margin-bottom: 4px; }
+    .hero p { font-size: 12px; opacity: 0.95; margin-bottom: 12px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-yellow {
+      background: #facc15; color: #181003; border: none; border-radius: 10px;
+      padding: 9px 14px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .btn-dark {
+      background: rgba(13, 7, 27, 0.55); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
 
-    /* Tab Screens (Wallet & Refer) */
-    .tab-page { display: none; padding: 14px; }
-    .tab-page.active { display: block; }
-    .card-box { background: #241142; border: 1px solid #5b21b6; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .bal-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #3b1c6e; }
-    .bal-row:last-child { border-bottom: none; }
-    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    /* Filter Tabs */
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding: 0 12px 12px; scrollbar-width: none;
+    }
+    .tab-btn {
+      background: #1b1036; color: #cbd5e1; border: 1px solid #332061;
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: #facc15; color: #14091f; border-color: #facc15; }
 
-    /* Bottom Navigation Bar (WinZO Style) */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e0b3b; border-top: 1px solid #5b21b6; display: flex; justify-content: space-around; padding: 8px 0; z-index: 30; }
-    .nav-item { background: none; border: none; color: #a78bfa; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-item span.ico { font-size: 20px; }
-    .nav-item.active { color: #fbbf24; }
+    /* 30 Games Grid */
+    .section-head { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 10px; }
+    .section-head h2 { font-size: 16px; }
+    .section-head span { font-size: 12px; color: #4ade80; font-weight: 700; }
 
-    /* Modals */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; padding: 16px; z-index: 50; }
-    .modal-box { background: #241142; padding: 20px; border-radius: 18px; width: 100%; max-width: 360px; text-align: center; border: 2px solid #fbbf24; }
-    .modal-box input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 10px; border: 1px solid #6d28d9; background: #140826; color: #fff; font-size: 15px; text-align: center; }
-    .close-btn { background: #ef4444; box-shadow: none; margin-top: 8px; }
-    .grid-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-    .opt-btn { background: #3b1c6e; color: #fff; border: 1px solid #7c3aed; padding: 14px 6px; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px;
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .game-card {
+      background: #190f33; border: 1px solid #311d5e; border-radius: 14px; padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .game-top { display: flex; align-items: center; gap: 10px; }
+    .game-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; background: #2a1854; flex-shrink: 0;
+    }
+    .game-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .game-meta { font-size: 11px; color: #a78bfa; margin-top: 2px; }
+    .play-btn {
+      width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 9px;
+      padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      background: #150c2b; border-top: 1px solid #2e1d59;
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 6px;
+    }
+    .nav-item {
+      background: none; border: none; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+
+    /* Login Modal */
+    .overlay {
+      position: fixed; inset: 0; z-index: 999; background: rgba(7, 3, 16, 0.92);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 390px; background: #190f33; border: 1px solid #4c2d8c;
+      border-radius: 18px; padding: 20px;
+    }
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0;
+      background: #0e071d; padding: 4px; border-radius: 12px;
+    }
+    .mode-btn {
+      padding: 9px; border: none; border-radius: 9px; font-weight: 700; font-size: 13px;
+      background: transparent; color: #cbd5e1; cursor: pointer;
+    }
+    .mode-btn.active { background: #7e22ce; color: #fff; }
+    .input-box {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #43287a;
+      background: #0e071d; color: #fff; font-size: 14px; margin-bottom: 10px;
+    }
+    .submit-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #16a34a; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .msg { margin-top: 10px; font-size: 12px; color: #fbbf24; min-height: 16px; }
+
+    /* Playable Game Modal */
+    .game-modal {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(7, 3, 16, 0.94);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .game-box {
+      width: 100%; max-width: 400px; background: #190f33; border: 1px solid #5b34ad;
+      border-radius: 18px; padding: 20px; text-align: center;
+    }
+    .close-btn {
+      background: #331e63; color: #fff; border: none; border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; cursor: pointer; float: right;
+    }
+    .tap-arena {
+      margin: 16px 0; padding: 24px; border-radius: 14px; background: #100824; border: 1px dashed #7e22ce;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
-  <header>
+  <!-- Login Screen (Mobile Number + Email) -->
+  <div id="authOverlay" class="overlay">
+    <div class="modal-card">
+      <div class="brand-badge" style="display:inline-block;margin-bottom:8px;">LuckyMo</div>
+      <h2 style="font-size:20px;">Login Karein</h2>
+      <p style="font-size:12px;color:#cbd5e1;margin-top:4px;">Mobile number ya Email ID se login karke 30 games khelein</p>
+
+      <div class="mode-switch">
+        <button id="tabMobile" type="button" class="mode-btn active">📱 Mobile Number</button>
+        <button id="tabEmail" type="button" class="mode-btn">✉️ Email ID</button>
+      </div>
+
+      <!-- Mobile Login Form -->
+      <div id="mobileForm">
+        <input id="phoneInput" class="input-box" type="tel" maxlength="10" placeholder="10-digit mobile number (e.g. 9876543210)" />
+        <div id="otpBox" style="display:none;">
+          <input id="otpInput" class="input-box" type="tel" maxlength="6" placeholder="OTP daalein (Demo OTP: 1234)" />
+        </div>
+        <button id="mobileActionBtn" type="button" class="submit-btn">Send OTP</button>
+      </div>
+
+      <!-- Email Login Form -->
+      <div id="emailForm" style="display:none;">
+        <input id="emailInput" class="input-box" type="email" placeholder="Apni Email ID daalein" />
+        <input id="passInput" class="input-box" type="password" placeholder="Password daalein (min 4 characters)" />
+        <button id="emailActionBtn" type="button" class="submit-btn">Login with Email</button>
+      </div>
+
+      <div id="authMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
     <div class="brand">
-      <div class="logo-badge">1008</div>
+      <div class="brand-badge">LuckyMo</div>
       <div>
-        <div style="font-weight:800;font-size:14px;">1008 Arena</div>
-        <div class="vip-tag">👑 SUPERSTAR CLUB</div>
+        <div style="font-size:13px;font-weight:700;">30 Games Arena</div>
+        <div id="userDisplay" class="user-info">Guest</div>
       </div>
     </div>
-    <div class="top-right">
-      <button class="spin-pill" onclick="openSpin()">🎡 Spin</button>
-      <div class="wallet-pill" onclick="switchTab('walletTab', document.getElementById('navWallet'))">
-        <span>₹<span id="hdrTotal">50</span></span>
-        <button class="plus-btn" onclick="event.stopPropagation(); openAddCash()">+</button>
-      </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div class="wallet-box">🪙 <span id="coinBalance">100</span></div>
+      <button id="logoutBtn" type="button" class="logout-btn">Logout</button>
     </div>
   </header>
 
-  <!-- TAB 1: HOME (WINZO WORLD) -->
-  <div id="homeTab" class="tab-page active" style="padding:0;">
-    <div class="hero-banner">
-      <h2>🔥 WinZO Style Skill Arena</h2>
-      <p>Khelein 24 Unique Skill Games • Instant UPI Withdrawal!</p>
-      <button class="hero-cta" onclick="openSpin()">🎁 Daily Free Spin Claim Karein</button>
-    </div>
-
-    <div class="cats">
-      <button class="cat-btn active" onclick="filterCat('All', this)">🔥 All Games</button>
-      <button class="cat-btn" onclick="filterCat('Action', this)">⚡ Action</button>
-      <button class="cat-btn" onclick="filterCat('Math', this)">🧠 Brain Math</button>
-      <button class="cat-btn" onclick="filterCat('Puzzle', this)">🧩 Puzzle</button>
-      <button class="cat-btn" onclick="filterCat('Memory', this)">🃏 Memory</button>
-      <button class="cat-btn" onclick="filterCat('Reflex', this)">🎯 Reflex</button>
-    </div>
-
-    <div class="sec-head">
-      <h3>🏆 Trending Tournaments</h3>
-      <span class="live-badge">● 1,420 Online</span>
-    </div>
-    <div class="games-grid" id="gamesList"></div>
+  <!-- APK Download Strip -->
+  <div class="apk-strip">
+    <div style="font-size:12px;font-weight:700;">Android App ke liye LuckyMo APK download karein</div>
+    <a href="https://github.com/708ashutosh-cell/1008play-games/releases/latest/download/app-release.apk">Download APK</a>
   </div>
 
-  <!-- TAB 2: REFER & EARN -->
-  <div id="referTab" class="tab-page">
-    <div class="hero-banner" style="margin:0 0 14px;">
-      <h2>🤝 Refer & Earn ₹50 Per Friend!</h2>
-      <p>Apne doston ko 1008 App share karein aur har referral par seedha Bonus Cash payein.</p>
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h1>🔥 LuckyMo Skill Arena — 30 Games</h1>
+    <p>Arcade, Puzzle, Reflex, Math aur Sports ke 30 instant games ek hi jagah.</p>
+    <div class="hero-actions">
+      <button id="dailySpinBtn" type="button" class="btn-yellow">🎡 Free Spin (+25 Coins)</button>
+      <button id="quickPlayBtn" type="button" class="btn-dark">⚡ Quick Random Game</button>
     </div>
-    <div class="card-box" style="text-align:center;">
-      <p style="font-size:13px;color:#d8b4fe;">Aapka Unique Referral Code</p>
-      <h2 style="margin:10px 0;color:#fbbf24;letter-spacing:3px;">WIN1008VIP</h2>
-      <button class="play-btn" style="background:#25D366;box-shadow:none;" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
-    </div>
+  </section>
+
+  <!-- Category Filter Tabs -->
+  <div class="tabs" id="categoryTabs">
+    <button class="tab-btn active" data-cat="All">Sabhi (30)</button>
+    <button class="tab-btn" data-cat="Arcade">Arcade</button>
+    <button class="tab-btn" data-cat="Puzzle">Puzzle</button>
+    <button class="tab-btn" data-cat="Reflex">Reflex</button>
+    <button class="tab-btn" data-cat="Math">Math</button>
+    <button class="tab-btn" data-cat="Sports">Sports</button>
   </div>
 
-  <!-- TAB 3: WALLET -->
-  <div id="walletTab" class="tab-page">
-    <div class="card-box">
-      <h3 style="color:#fbbf24;margin-bottom:10px;">💰 My 1008 Wallet</h3>
-      <div class="bal-row">
-        <span>Unplayed (Deposit)</span>
-        <b>₹<span id="wDep">50</span></b>
+  <!-- 30 Games Grid -->
+  <div class="section-head">
+    <h2>Popular Games</h2>
+    <span>● 30 Ready to Play</span>
+  </div>
+  <main class="grid" id="gamesGrid"></main>
+
+  <!-- Playable Game Modal -->
+  <div id="gameModal" class="game-modal">
+    <div class="game-box">
+      <button id="closeGameBtn" type="button" class="close-btn">✕ Band Karein</button>
+      <h3 id="activeGameTitle" style="font-size:18px;margin-top:6px;">Game</h3>
+      <p id="activeGameCat" style="font-size:12px;color:#c084fc;margin-top:2px;">Category</p>
+
+      <div class="tap-arena">
+        <div style="font-size:13px;color:#cbd5e1;">5 second mein jitni baar ho sake Target tap karein!</div>
+        <div style="font-size:28px;font-weight:800;margin:10px 0;color:#facc15;">Score: <span id="tapScore">0</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">Time Left: <span id="timeLeft">5</span>s</div>
+        <button id="tapTargetBtn" type="button" class="btn-yellow" style="width:100%;padding:14px;">🎯 TAP FAST TO SCORE</button>
       </div>
-      <div class="bal-row">
-        <span style="color:#4ade80;">Winnings (Withdrawable)</span>
-        <b style="color:#4ade80;">₹<span id="wWin">0</span></b>
-      </div>
-      <div class="bal-row">
-        <span style="color:#f472b6;">Cash Bonus (Spin/Refer)</span>
-        <b style="color:#f472b6;">₹<span id="wBon">0</span></b>
-      </div>
-      <div class="action-row">
-        <button class="play-btn" onclick="openAddCash()">+ Add Cash</button>
-        <button class="play-btn" style="background:#f59e0b;color:#140826;box-shadow:none;" onclick="openWithdraw()">💸 Withdraw</button>
-      </div>
+
+      <div id="gameResultText" style="font-size:13px;color:#4ade80;min-height:20px;"></div>
     </div>
   </div>
 
-  <!-- Bottom Nav -->
+  <!-- Bottom Bar -->
   <nav class="bottom-nav">
-    <button class="nav-item active" id="navHome" onclick="switchTab('homeTab', this)">
-      <span class="ico">🎮</span><span>WinZO World</span>
-    </button>
-    <button class="nav-item" id="navRefer" onclick="switchTab('referTab', this)">
-      <span class="ico">🎁</span><span>Refer & Earn</span>
-    </button>
-    <button class="nav-item" id="navWallet" onclick="switchTab('walletTab', this)">
-      <span class="ico">👛</span><span>Wallet</span>
-    </button>
+    <button class="nav-item" onclick="window.scrollTo({top:0,behavior:'smooth'})">🎮<span>30 Games</span></button>
+    <button class="nav-item" id="navSpin">🎡<span>Free Spin</span></button>
+    <button class="nav-item" id="navWallet">🪙<span>Bonus +10</span></button>
   </nav>
 
-  <!-- Add Cash Modal -->
-  <div class="modal" id="cashModal">
-    <div class="modal-box">
-      <h3 style="color:#fbbf24;">💳 Add Cash to Wallet</h3>
-      <input type="number" id="addAmount" value="50" min="10" placeholder="Amount (₹)" />
-      <button class="play-btn" onclick="addMoney()">Proceed to Add (Demo)</button>
-      <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
-    </div>
-  </div>
-
-  <!-- Withdraw Modal -->
-  <div class="modal" id="withdrawModal">
-    <div class="modal-box">
-      <h3 style="color:#fbbf24;">💸 Instant UPI Withdraw</h3>
-      <p style="font-size:12px;color:#4ade80;margin:6px 0;">Withdrawable Winnings: ₹<span id="mWin">0</span> (Min ₹50)</p>
-      <input type="text" id="upiId" placeholder="UPI ID (e.g. mobile@ybl)" />
-      <input type="number" id="withdrawAmt" placeholder="Amount (Min ₹50)" min="50" />
-      <button class="play-btn" style="background:#f59e0b;color:#140826;box-shadow:none;" onclick="requestWithdraw()">Withdraw Now</button>
-      <button class="play-btn close-btn" onclick="closeModals()">Cancel</button>
-    </div>
-  </div>
-
-  <!-- Spin Modal -->
-  <div class="modal" id="spinModal">
-    <div class="modal-box">
-      <h3 style="color:#fbbf24;">🎡 Daily Lucky Spin</h3>
-      <div id="wheelIcon" style="font-size:64px;margin:16px 0;transition:transform 1s;">🎡</div>
-      <button class="play-btn" style="background:linear-gradient(90deg,#ec4899,#f59e0b);box-shadow:none;" onclick="spinNow()">SPIN NOW (FREE)</button>
-      <button class="play-btn close-btn" onclick="closeModals()">Close</button>
-    </div>
-  </div>
-
-  <!-- Game Modal -->
-  <div class="modal" id="gameModal">
-    <div class="modal-box" id="gameArea"></div>
-  </div>
-
   <script>
-    let dep = parseInt(localStorage.getItem('w_dep'));
-    let win = parseInt(localStorage.getItem('w_win'));
-    let bon = parseInt(localStorage.getItem('w_bon'));
-    if (isNaN(dep)) dep = 50;
-    if (isNaN(win)) win = 0;
-    if (isNaN(bon)) bon = 10;
+    const gamesData = [
+      { id: 1, name: "Turbo Tap Dash", cat: "Arcade", icon: "⚡", players: "1.2k" },
+      { id: 2, name: "Coin Rush Runner", cat: "Arcade", icon: "🪙", players: "980" },
+      { id: 3, name: "Neon Brick Breaker", cat: "Arcade", icon: "🧱", players: "740" },
+      { id: 4, name: "Space Blaster", cat: "Arcade", icon: "🚀", players: "860" },
+      { id: 5, name: "Fruit Slice Frenzy", cat: "Arcade", icon: "🍉", players: "1.1k" },
+      { id: 6, name: "Bubble Pop Mania", cat: "Arcade", icon: "🫧", players: "650" },
+      { id: 7, name: "Color Match Grid", cat: "Puzzle", icon: "🎨", players: "590" },
+      { id: 8, name: "Number Slide 15", cat: "Puzzle", icon: "🔢", players: "510" },
+      { id: 9, name: "Block Fit Master", cat: "Puzzle", icon: "🧩", players: "820" },
+      { id: 10, name: "Maze Escape 3D", cat: "Puzzle", icon: "🌀", players: "470" },
+      { id: 11, name: "Memory Flip Cards", cat: "Puzzle", icon: "🃏", players: "690" },
+      { id: 12, name: "Pattern Lock Pro", cat: "Puzzle", icon: "🔐", players: "430" },
+      { id: 13, name: "Lightning Reflex", cat: "Reflex", icon: "🌩️", players: "910" },
+      { id: 14, name: "Stop Clock Exact", cat: "Reflex", icon: "⏱️", players: "780" },
+      { id: 15, name: "Target Sniper Hit", cat: "Reflex", icon: "🎯", players: "840" },
+      { id: 16, name: "Dodge Meteor", cat: "Reflex", icon: "☄️", players: "530" },
+      { id: 17, name: "Fast Lane Switch", cat: "Reflex", icon: "🛣️", players: "620" },
+      { id: 18, name: "Quick Click Duel", cat: "Reflex", icon: "👆", players: "1.4k" },
+      { id: 19, name: "Speed Math Sprint", cat: "Math", icon: "➕", players: "730" },
+      { id: 20, name: "Table Master 20", cat: "Math", icon: "✖️", players: "490" },
+      { id: 21, name: "Greater Number War", cat: "Math", icon: "⚖️", players: "560" },
+      { id: 22, name: "Missing Digit IQ", cat: "Math", icon: "🧠", players: "610" },
+      { id: 23, name: "Fraction Dash", cat: "Math", icon: "➗", players: "380" },
+      { id: 24, name: "Mental Sum Blast", cat: "Math", icon: "🧮", players: "440" },
+      { id: 25, name: "Penalty Kick Pro", cat: "Sports", icon: "⚽", players: "1.3k" },
+      { id: 26, name: "Super Over Sixes", cat: "Sports", icon: "🏏", players: "1.5k" },
+      { id: 27, name: "Hoop Dunk Shot", cat: "Sports", icon: "🏀", players: "770" },
+      { id: 28, name: "Archery Bullseye", cat: "Sports", icon: "🏹", players: "640" },
+      { id: 29, name: "Table Tennis Rally", cat: "Sports", icon: "🏓", players: "460" },
+      { id: 30, name: "Speed Golf Putt", cat: "Sports", icon: "⛳", players: "410" }
+    ];
 
-    function syncWallet() {
-      localStorage.setItem('w_dep', dep);
-      localStorage.setItem('w_win', win);
-      localStorage.setItem('w_bon', bon);
-      document.getElementById('hdrTotal').innerText = dep + win + bon;
-      document.getElementById('wDep').innerText = dep;
-      document.getElementById('wWin').innerText = win;
-      document.getElementById('wBon').innerText = bon;
-      document.getElementById('mWin').innerText = win;
+    let coins = Number(localStorage.getItem("luckymo_coins") || "100");
+    const coinEl = document.getElementById("coinBalance");
+    const userDisplayEl = document.getElementById("userDisplay");
+    const authOverlay = document.getElementById("authOverlay");
+    const gamesGrid = document.getElementById("gamesGrid");
+
+    function updateCoins(amount) {
+      coins += amount;
+      localStorage.setItem("luckymo_coins", String(coins));
+      coinEl.textContent = coins;
     }
-    syncWallet();
 
-    // 24 Completely Unique Games (No Repeats!)
-    const uniqueGames = [
-      { id:1, name:"Cricket Super Over", icon:"🏏", cat:"Action", entry:10, win:18, players:"340 playing", type:"tap", target:16 },
-      { id:2, name:"Penalty Shootout", icon:"⚽", cat:"Action", entry:15, win:27, players:"210 playing", type:"tap", target:18 },
-      { id:3, name:"Nitro Car Drag", icon:"🏎️", cat:"Action", entry:20, win:36, players:"185 playing", type:"tap", target:20 },
-      { id:4, name:"Pro Boxing Knockout", icon:"🥊", cat:"Action", entry:25, win:45, players:"140 playing", type:"tap", target:22 },
-      { id:5, name:"Rocket Space Launch", icon:"🚀", cat:"Action", entry:10, win:18, players:"290 playing", type:"tap", target:17 },
-      { id:6, name:"Vedic Math Sprint", icon:"🧠", cat:"Math", entry:10, win:18, players:"195 playing", type:"math", mode:"add" },
-      { id:7, name:"Tables Champion", icon:"✖️", cat:"Math", entry:15, win:27, players:"160 playing", type:"math", mode:"mul" },
-      { id:8, name:"Quick Minus", icon:"➖", cat:"Math", entry:10, win:18, players:"130 playing", type:"math", mode:"sub" },
-      { id:9, name:"Cash Counter Pro", icon:"💵", cat:"Math", entry:25, win:45, players:"220 playing", type:"math", mode:"add" },
-      { id:10, name:"Number Duel", icon:"🔢", cat:"Math", entry:20, win:36, players:"175 playing", type:"math", mode:"mul" },
+    function applySession() {
+      const user = localStorage.getItem("luckymo_user");
+      if (user) {
+        userDisplayEl.textContent = user;
+        authOverlay.style.display = "none";
+      } else {
+        userDisplayEl.textContent = "Guest";
+        authOverlay.style.display = "flex";
+      }
+      coinEl.textContent = coins;
+    }
 
+    // Login Mode Switch (Mobile / Email)
+    const tabMobile = document.getElementById("tabMobile");
+    const tabEmail = document.getElementById("tabEmail");
+    const mobileForm = document.getElementById("mobileForm");
+    const emailForm = document.getElementById("emailForm");
+    const authMsg = document.getElementById("authMsg");
+
+    tabMobile.addEventListener("click", () => {
+      tabMobile.classList.add("active");
+      tabEmail.classList.remove("active");
+      mobileForm.style.display = "block";
+      emailForm.style.display = "none";
+      authMsg.textContent = "";
+    });
+
+    tabEmail.addEventListener("click", () => {
+      tabEmail.classList.add("active");
+      tabMobile.classList.remove("active");
+      emailForm.style.display = "block";
+      mobileForm.style.display = "none";
+      authMsg.textContent = "";
+    });
+
+    // Mobile Login Flow
+    let otpSent = false;
+    const phoneInput = document.getElementById("phoneInput");
+    const otpBox = document.getElementById("otpBox");
+    const otpInput = document.getElementById("otpInput");
+    const mobileActionBtn = document.getElementById("mobileActionBtn");
+
+    mobileActionBtn.addEventListener("click", () => {
+      const phone = phoneInput.value.replace(/\D/g, "");
+      if (phone.length !== 10) {
+        authMsg.textContent = "Kripya 10-digit ka sahi mobile number daalein.";
+        return;
+      }
+      if (!otpSent) {
+        otpSent = true;
+        otpBox.style.display = "block";
+        mobileActionBtn.textContent = "Verify & Login";
+        authMsg.textContent = "OTP bhej diya gaya hai (Demo OTP: 1234).";
+        return;
+      }
+      if (otpInput.value.trim().length < 4) {
+        authMsg.textContent = "Kripya kam se kam 4-digit ka OTP daalein.";
+        return;
+      }
+      localStorage.setItem("luckymo_user", "📱 +91 " + phone);
+      applySession();
+    });
+
+    // Email Login Flow
+    const emailInput = document.getElementById("emailInput");
+    const passInput = document.getElementById("passInput");
+    const emailActionBtn = document.getElementById("emailActionBtn");
+
+    emailActionBtn.addEventListener("click", () => {
+      const email = emailInput.value.trim();
+      const pass = passInput.value.trim();
+      if (!email.includes("@") || !email.includes(".")) {
+        authMsg.textContent = "Kripya sahi Email ID daalein.";
+        return;
+      }
+      if (pass.length < 4) {
+        authMsg.textContent = "Password kam se kam 4 characters ka hona chahiye.";
+        return;
+      }
+      localStorage.setItem("luckymo_user", "✉️ " + email);
+      applySession();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("luckymo_user");
+      otpSent = false;
+      otpBox.style.display = "none";
+      mobileActionBtn.textContent = "Send OTP";
+      applySession();
+    });
+
+    // Render 30 Games
+    function renderGames(filterCat = "All") {
+      gamesGrid.innerHTML = "";
+      const filtered = filterCat === "All" ? gamesData : gamesData.filter(g => g.cat === filterCat);
+      filtered.forEach(game => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.innerHTML = `
+          <div class="game-top">
+            <div class="game-icon">${game.icon}</div>
+            <div>
+              <div class="game-title">${game.id}. ${game.name}</div>
+              <div class="game-meta">${game.cat} • ${game.players} playing</div>
+            </div>
+          </div>
+          <button type="button" class="play-btn" onclick="openGame(${game.id})">PLAY NOW</button>
+        `;
+        gamesGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGames(btn.dataset.cat);
+      });
+    });
+
+    // Playable Mini Game Logic
+    const gameModal = document.getElementById("gameModal");
+    const tapScoreEl = document.getElementById("tapScore");
+    const timeLeftEl = document.getElementById("timeLeft");
+    const gameResultText = document.getElementById("gameResultText");
+    let tapScore = 0;
+    let timeLeft = 5;
+    let timerId = null;
+    let gameActive = false;
+
+    window.openGame = function(id) {
+      const game = gamesData.find(g => g.id === id) || gamesData[0];
+      document.getElementById("activeGameTitle").textContent = `${game.icon} ${game.name}`;
+      document.getElementById("activeGameCat").textContent = `${game.cat} Arena • Instant Play`;
+      tapScore = 0;
+      timeLeft = 5;
+      gameActive = true;
+      tapScoreEl.textContent = "0";
+      timeLeftEl.textContent = "5";
+      gameResultText.textContent = "";
+      gameModal.style.display = "flex";
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        timeLeftEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          gameActive = false;
+          const reward = Math.max(5, tapScore * 2);
+          updateCoins(reward);
+          gameResultText.textContent = `🎉 Game Over! Score: ${tapScore} | Aapne +${reward} Coins jeete!`;
+        }
+      }, 1000);
+    };
+
+    document.getElementById("tapTargetBtn").addEventListener("click", () => {
+      if (!gameActive) return;
+      tapScore += 1;
+      tapScoreEl.textContent = tapScore;
+    });
+
+    document.getElementById("closeGameBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      gameActive = false;
+      gameModal.style.display = "none";
+    });
+
+    document.getElementById("quickPlayBtn").addEventListener("click", () => {
+      const randomGame = gamesData[Math.floor(Math.random() * gamesData.length)];
+      openGame(randomGame.id);
+    });
+
+    function claimSpin() {
+      updateCoins(25);
+      alert("🎡 Mubarak ho! Daily Spin se +25 Coins add ho gaye.");
+    }
+    document.getElementById("dailySpinBtn").addEventListener("click", claimSpin);
+    document.getElementById("navSpin").addEventListener("click", claimSpin);
+    document.getElementById("navWallet").addEventListener("click", () => {
+      updateCoins(10);
+      alert("🪙 +10 Bonus Coins wallet mein add ho gaye.");
+    });
+
+    applySession();
+    renderGames("All");
+  </script>
+</body>
+</html>
